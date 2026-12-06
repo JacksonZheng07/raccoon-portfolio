@@ -113,7 +113,7 @@ export default function Experience() {
             const incoming = e.start === "incoming";
             const left = k % 2 === 0;
             return (
-              <li key={e.title + e.org} data-port data-side={left ? "left" : "right"} className="relative grid grid-cols-[56px_1fr] items-start gap-x-4 pb-10 last:pb-0 md:-mt-28 md:first-of-type:mt-0 md:grid-cols-[1fr_300px_1fr] md:gap-x-6">
+              <li key={e.title + e.org} data-port data-side={left ? "left" : "right"} className="relative grid grid-cols-[56px_1fr] items-start gap-x-4 pb-10 last:pb-0 md:-mt-8 md:first-of-type:mt-0 md:grid-cols-[1fr_300px_1fr] md:gap-x-6">
                 <span className={`port-marker relative z-[5] col-start-1 row-start-1 mt-2 block md:col-start-2 md:w-[120px] ${left ? "md:justify-self-start" : "md:justify-self-end"}`}>
                   <Island kind={e.kind} />
                 </span>

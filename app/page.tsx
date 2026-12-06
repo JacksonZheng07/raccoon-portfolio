@@ -15,8 +15,8 @@ const stack = [
 const black = new Set(["modelcontextprotocol", "nextdotjs", "vercel"]);
 
 const next = [
+  { when: "Summer 2027", org: "IBM", role: "AI Software Engineer Intern · IBM Z Atlas, Poughkeepsie" },
   { when: "Incoming", org: "Klaviyo", role: "Software Engineering Co-op" },
-  { when: "Incoming", org: "IBM", role: "Software Engineering Intern · IBM Z Atlas" },
   { when: "Now", org: "Dealwire", role: "Software Engineering Intern" },
 ];
 

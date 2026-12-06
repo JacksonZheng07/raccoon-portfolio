@@ -19,26 +19,40 @@ export default function Effects() {
       (entries) => {
         let n = 0;
         entries.forEach((e) => {
-          if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
           const el = e.target as HTMLElement;
-          const own = el.style.getPropertyValue("--d");
+          if ((!e.isIntersecting && e.boundingClientRect.top >= 0) || el.classList.contains("in")) return;
+          el.dataset.d ??= el.style.getPropertyValue("--d");
+          const own = el.dataset.d;
           const delay = !e.isIntersecting ? 0 : own ? parseFloat(own) + 100 : 100 + n++ * 150;
           el.style.setProperty("--d", `${delay}ms`);
+          el.style.transitionDelay = "";
           el.classList.add("in");
-          reveal.unobserve(el);
         });
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
-    document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
-    cleanups.push(() => reveal.disconnect());
+    // Once fully below the fold again it resets, so scrolling back down plays the rise again.
+    const rearm = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        const el = e.target as HTMLElement;
+        if (e.isIntersecting || e.boundingClientRect.top < 0) return;
+        el.style.transitionDelay = "0ms";
+        el.classList.remove("in");
+      }),
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => (reveal.observe(el), rearm.observe(el)));
+    cleanups.push(() => (reveal.disconnect(), rearm.disconnect()));
 
     // Numbers like "16,500+" or "40×" count up from zero; anything else is left as written.
     const counter = new IntersectionObserver((entries) =>
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        counter.unobserve(e.target);
         const el = e.target as HTMLElement;
+        if (!e.isIntersecting) {
+          if (e.boundingClientRect.top > 0) delete el.dataset.counted;
+          return;
+        }
+        if (el.dataset.counted) return;
+        el.dataset.counted = "1";
         const text = el.dataset.count ?? "";
         const target = Number(text.replace(/[^\d]/g, ""));
         const suffix = text.replace(/[\d,]/g, "");
